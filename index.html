@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Dia da Mulher</title>
+  <style>
+    :root {
+      --bg-1: #ff9a9e;
+      --bg-2: #fad0c4;
+      --bg-3: #fad0c4;
+      --text-main: #5a1f39;
+      --text-soft: #7a3a56;
+      --btn-start: #ff5f9e;
+      --btn-end: #ff2f8a;
+      --card-bg: rgba(255, 255, 255, 0.24);
+      --card-border: rgba(255, 255, 255, 0.35);
+      --shadow-soft: 0 14px 40px rgba(90, 31, 57, 0.18);
+      --shadow-img: 0 10px 28px rgba(90, 31, 57, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 55%, var(--bg-3) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 1rem;
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 1rem;
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 4px 10px rgba(255, 111, 145, 0.25));
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.8);
+        opacity: 0;
+      }
+      12% {
+        opacity: 1;
+      }
+      88% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-115vh) translateX(18px) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 420px);
+      border-radius: 24px;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-soft);
+      padding: 1.15rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .hero-image {
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 18px;
+      box-shadow: var(--shadow-img);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .message-wrap {
+      min-height: 150px;
+      display: grid;
+      place-items: center;
+      padding: 0.2rem 0.45rem;
+    }
+
+    .message {
+      font-size: clamp(1.2rem, 4.9vw, 1.7rem);
+      line-height: 1.45;
+      font-weight: 600;
+      color: var(--text-soft);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .message.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 60px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(120deg, var(--btn-start), var(--btn-end));
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      box-shadow: 0 12px 26px rgba(255, 47, 138, 0.35);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-next {
+      padding: 0.85rem 1.8rem;
+      font-size: 1.05rem;
+    }
+
+    .btn-yes {
+      padding: 1.1rem 2.6rem;
+      font-size: 1.22rem;
+      display: none;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: scale(1.04);
+      box-shadow: 0 16px 34px rgba(255, 47, 138, 0.42);
+      outline: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding: 2rem;
+      }
+
+      .card {
+        padding: 1.5rem;
+        gap: 1.35rem;
+      }
+
+      .hero-image {
+        max-height: 400px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" aria-hidden="true" id="hearts"></div>
+
+  <main class="card" aria-label="História romântica de Dia da Mulher">
+    <img
+      class="hero-image"
+      src="img/o.jpeg"
+      alt="Retrato elegante de uma mulher sorrindo"
+    >
+
+    <section class="message-wrap">
+      <p class="message show" id="message"></p>
+    </section>
+
+    <div class="actions">
+      <button class="btn btn-next" id="nextBtn" type="button">Próximo</button>
+      <button class="btn btn-yes" id="yesBtn" type="button">Sim ❤️</button>
+    </div>
+  </main>
+
+  <script>
+    // Sequência de mensagens exibidas na experiência.
+    const messages = [
+      "Feliz Dia da Mulher 🌸",
+      "Hoje é um dia para celebrar mulheres incríveis.",
+      "Mulheres que inspiram, que lutam e que fazem o mundo mais bonito.",
+      "Mas existe uma em especial...",
+      "Que merece algo ainda mais especial hoje.",
+      "Então eu tenho uma pergunta...",
+      "Você ganhou um presente especial hoje 🎁",
+      "Que tal sair comigo? 😊"
+    ];
+
+    const messageEl = document.getElementById("message");
+    const nextBtn = document.getElementById("nextBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const heartsContainer = document.getElementById("hearts");
+    const whatsappLink = "https://wa.me/5519997050303";
+
+    let currentMessageIndex = 0;
+
+    // Atualiza o texto com animação de fade-in + slide-up.
+    function showMessage(index) {
+      messageEl.classList.remove("show");
+
+      setTimeout(() => {
+        messageEl.textContent = messages[index];
+        messageEl.classList.add("show");
+      }, 130);
+    }
+
+    // Controla a evolução da história ao clicar em "Próximo".
+    function handleNextMessage() {
+      currentMessageIndex += 1;
+      showMessage(currentMessageIndex);
+
+      if (currentMessageIndex === messages.length - 1) {
+        nextBtn.style.display = "none";
+        yesBtn.style.display = "inline-block";
+      }
+    }
+
+    // Cria corações sutis para o fundo.
+    function createHeart(index) {
+      const heart = document.createElement("span");
+      heart.className = "heart";
+      heart.textContent = "❤";
+
+      const left = Math.random() * 100;
+      const duration = 10 + Math.random() * 12;
+      const delay = Math.random() * 9;
+      const size = 0.75 + Math.random() * 0.9;
+      const sway = (Math.random() * 40 - 20).toFixed(0);
+
+      heart.style.left = `${left}%`;
+      heart.style.animationDuration = `${duration}s`;
+      heart.style.animationDelay = `${delay}s`;
+      heart.style.fontSize = `${size}rem`;
+      heart.style.transform = `translateX(${sway}px)`;
+      heart.style.opacity = (0.22 + Math.random() * 0.35).toFixed(2);
+      heart.setAttribute("data-heart-id", String(index));
+
+      heartsContainer.appendChild(heart);
+    }
+
+    messageEl.textContent = messages[currentMessageIndex];
+    nextBtn.addEventListener("click", handleNextMessage);
+    yesBtn.addEventListener("click", () => {
+      window.location.href = whatsappLink;
+    });
+
+    for (let i = 0; i < 18; i += 1) {
+      createHeart(i);
+    }
+  </script>
+</body>
+</html>
